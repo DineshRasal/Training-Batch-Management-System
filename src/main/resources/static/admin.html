@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <span>Training Batch Management - Admin</span>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="container">
+    <p id="statusMsg" style="text-align:center; font-weight:600; min-height:20px;"></p>
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="card"><h3>Total Batches</h3><p id="totalBatches">-</p></div>
+        <div class="card"><h3>Active Batches</h3><p id="activeBatches">-</p></div>
+        <div class="card"><h3>Completed</h3><p id="completedBatches">-</p></div>
+        <div class="card"><h3>Total Users</h3><p id="totalTrainers">-</p></div>
+    </div>
+
+    <!-- Batch Progress -->
+    <section>
+        <h2>Batch Progress</h2>
+        <div id="batchProgressList"></div>
+    </section>
+
+    <!-- User Management -->
+    <section>
+        <h2>User Management</h2>
+        <button onclick="showCreateUserForm()">+ Create Trainer</button>
+        <div id="createUserForm" style="display:none;" class="form-box">
+            <input type="text" id="newName" placeholder="Name" />
+            <input type="email" id="newEmail" placeholder="Email" />
+            <input type="password" id="newPassword" placeholder="Password" />
+            <select id="newRole">
+                <option value="TRAINER">TRAINER</option>
+                <option value="ADMIN">ADMIN</option>
+            </select>
+            <button onclick="createUser()">Save</button>
+        </div>
+        <table id="usersTable">
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody id="usersBody"></tbody>
+        </table>
+    </section>
+
+    <!-- Batch Management -->
+    <section>
+        <h2>All Batches</h2>
+        <table id="batchesTable">
+            <thead><tr><th>ID</th><th>Batch Name</th><th>Trainer</th><th>Status</th><th>Progress</th></tr></thead>
+            <tbody id="batchesBody"></tbody>
+        </table>
+    </section>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

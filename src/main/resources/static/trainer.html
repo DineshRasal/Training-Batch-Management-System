@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trainer Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <span>Training Batch Management - Trainer</span>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="container">
+    <p id="statusMsg" style="text-align:center; font-weight:600; min-height:20px;"></p>
+    <!-- Create Batch -->
+    <section>
+        <h2>Create Batch</h2>
+        <div class="form-box">
+            <input type="text" id="batchName" placeholder="Batch Name" />
+            <input type="date" id="startDate" />
+            <input type="date" id="endDate" />
+            <select id="batchStatus">
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="UPCOMING">UPCOMING</option>
+            </select>
+            <button onclick="createBatch()">Create Batch</button>
+        </div>
+    </section>
+
+    <!-- My Batches -->
+    <section>
+        <h2>My Batches</h2>
+        <div id="myBatches"></div>
+    </section>
+
+    <!-- Add Activity -->
+    <section>
+        <h2>Add Activity</h2>
+        <div class="form-box">
+            <input type="number" id="actBatchId" placeholder="Batch ID" />
+            <select id="actType">
+                <option value="TRAINING">TRAINING</option>
+                <option value="PRACTICAL">PRACTICAL</option>
+                <option value="PROJECT">PROJECT</option>
+                <option value="MOCK">MOCK</option>
+            </select>
+            <input type="text" id="actDesc" placeholder="Description" />
+            <input type="date" id="actDate" />
+            <button onclick="addActivity()">Add Activity</button>
+        </div>
+    </section>
+
+    <!-- Syllabus Topics -->
+    <section>
+        <h2>Syllabus Topics</h2>
+        <div class="form-box">
+            <input type="number" id="topicBatchId" placeholder="Batch ID" />
+            <input type="text" id="topicName" placeholder="Topic Name" />
+            <input type="text" id="topicDesc" placeholder="Description" />
+            <button onclick="addTopic()">Add Topic</button>
+        </div>
+        <div>
+            <input type="number" id="viewTopicBatchId" placeholder="Batch ID to view topics" />
+            <button onclick="loadTopics()">Load Topics</button>
+        </div>
+        <div id="topicsList"></div>
+    </section>
+
+    <!-- Send Notification -->
+    <section>
+        <h2>Send Notification</h2>
+        <div class="form-box">
+            <input type="number" id="notifBatchId" placeholder="Batch ID" />
+            <textarea id="notifMessage" placeholder="Message"></textarea>
+            <button onclick="sendNotification()">Send</button>
+        </div>
+    </section>
+</div>
+
+<script src="/js/trainer.js"></script>
+</body>
+</html>
